@@ -1,0 +1,12 @@
+﻿# Dane pacjentów - nie commitować
+Baza danych pacjentów*.xlsx
+
+# Pliki tymczasowe Excela
+~$*
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Lokalne ustawienia VS Code (ścieżki do Pythona są inne na każdym komputerze)
+.vscode/
