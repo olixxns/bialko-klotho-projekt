@@ -8,117 +8,117 @@ KOLUMNY_TAK_NIE:
 - MIażdżyca tętnic szyjnych
 - Zapalenie żył kończyn dolnych/ Zakrzepica
 - Cukrzyca  (DM)
-- "(CAD)"
+- " (CAD)"
 
 KOLUMNY_DO_USUNIECIA: 
-# identyfikatory
-- Internal ID
-- Patient ID
-- Nr na próbce
-# daty - brak analizy chronologii
-- Data pobrania
-- Data obecnego zawału
-- Data przeszłych zawałów
-- Data obecnego PCI
-- Daty przeszłych PCI
-- Data zaplenie serca
-- Data zapaenia żył
-- Data zatorowości płuc
-- Ile lat? Miżdżyca kończyn
-- Ile lat? Miażdżyca t. szyjnych
-- Data CABG
-#data urodzenia - jest wiek
-- Data urodzenia
-# zastąpione przez BMI
-- Waga      (kg)
-- Wzrost (cm)
-- Otyłość BMI >30
-- Obwód bioder
-# zastąpione przez cukrzycę
-- HbA1C
-# palenie - trudne do interpretacji
-- Czy pali?
-- Ilość paczek dziennie
-- Ile lat nie pali?
-# brak wpływu
-- Rodzice
-- Rodzeństwo
-# zdradza odpowiedź": 
-- "Zawał: 0 nigdy, 1 teraz, 2 kiedyś, 3 kiedyś i teraz, a- steMI, b-nsteMI. c- ua"
-# korelacja w drugą stronę - zawał implikuje zmienną
-- Przewlekła niewydolNość serca (CHF)
-- Ile lat?
-- Ile lat?.1
-- Ile lat?.2
-- Stymulator
-- ICD implantable cardioverter defibrillator
-- CRT-D device
-- Ile lat? CRT-D
-- Nabyta wada serca
-- NYHA
-- Zaburzenia rytmu
-- Rodzaj zaburzeń
-- Zatorowość płucna
-- Krwawienie
-# rokowanie po zawale - morfologia przy przyjęciu
-- RBC przyjęcie
-- Ht przyjęcie
-- Hb przyjęcie
-- WBC przyjęcie
-- Leukocytoza przyjęcie >10000
-- MPV przyjęcie
-- PCT przyjęcie
-- PDW przyjęcie
-- P-LCR przyjęcie
-- PLT przyjęcie
-# rokowanie po zawale - glukoza
-- Glukoza max. Mg/dl
-# niedostępne w momencie predykcji - morfologia przy wypisie
-- RBC wypis
-- Ht wypis
-- Hb wypis
-- WBC wypis
-- MPV wypis
-- PCT wypis
-- PDW wypis
-- P-LCR wypis
-- PLT wypis
-# leki - wyciek
-- ASA
-- NoAC
-- ACE-I
-- ARB
-- BB
-- Statyna
-- MIlurit/diuretyk
-- Brilique
-- klop
-- Pętlowy
-# zbyt duże braki
-- AlbumIny [g/L]
-- Kidnej insuficiency <60 ml/MIn/m2
-- PCI naczynie obecne
-- BMS/DES
-# wiedza medyczna
-- hsCRP max.
-- Zapalenie MIęśnia serca
-# brak korelacji z celem (do weryfikacji)
-- Zaburzenia homeostazy glukozy >6
-- CCS
-- Wrodzona wada serca
-- Nadciśnienie tętnicze (NT)
-# podobna zmienna - cholesterole
-- NoN-HDL(całkowity -hdl
-- Cholesterol całkowity (TC)
-# kolumna stała
-- Kidnej Failure<15 ml/MIn/m2
-# opis tekstowy
-- DM -leczenie
-- Pomosty
-- Jaka?
-- Jaka?.1
+  identyfikatory:
+  - Internal ID
+  - Patient ID
+  - Nr na próbce
+  daty - brak analizy chronologii:
+  - Data pobrania
+  - Data obecnego zawału
+  - Data przeszłych zawałów
+  - Data obecnego PCI
+  - Daty przeszłych PCI
+  - Data zaplenie serca
+  - Data zapaenia żył
+  - Data zatorowości płuc
+  - Ile lat? Miżdżyca kończyn
+  - Ile lat? Miażdżyca t. szyjnych
+  - Data CABG
+  data urodzenia - jest wiek:
+  - Data urodzenia
+  zastąpione przez BMI:
+  - Waga      (kg)
+  - Wzrost (cm)
+  - Otyłość BMI >30
+  - Obwód bioder
+  zastąpione przez cukrzycę:
+  - HbA1C
+  palenie - trudne do interpretacji:
+  - Czy pali?
+  - Ilość paczek dziennie
+  - Ile lat nie pali?
+  brak wpływu:
+  - Rodzice
+  - Rodzeństwo
+  zdradza odpowiedź: 
+  - "Zawał: 0 nigdy, 1 teraz, 2 kiedyś, 3 kiedyś i teraz, a- steMI, b-nsteMI. c- ua"
+  korelacja w drugą stronę - zawał implikuje zmienną:
+  - Przewlekła niewydolNość serca (CHF)
+  - Ile lat?
+  - Ile lat?.1
+  - Ile lat?.2
+  - Stymulator
+  - ICD implantable cardioverter defibrillator
+  - CRT-D device
+  - Ile lat? CRT-D
+  - Nabyta wada serca
+  - NYHA
+  - Zaburzenia rytmu
+  - Rodzaj zaburzeń
+  - Zatorowość płucna
+  - Krwawienie
+  rokowanie po zawale - morfologia przy przyjęciu:
+  - RBC przyjęcie
+  - Ht przyjęcie
+  - Hb przyjęcie
+  - WBC przyjęcie
+  - Leukocytoza przyjęcie >10000
+  - MPV przyjęcie
+  - PCT przyjęcie
+  - PDW przyjęcie
+  - P-LCR przyjęcie
+  - PLT przyjęcie
+  rokowanie po zawale - glukoza:
+  - Glukoza max. Mg/dl
+  niedostępne w momencie predykcji - morfologia przy wypisie:
+  - RBC wypis
+  - Ht wypis
+  - Hb wypis
+  - WBC wypis
+  - MPV wypis
+  - PCT wypis
+  - PDW wypis
+  - P-LCR wypis
+  - PLT wypis
+  leki - wyciek:
+  - ASA
+  - NoAC
+  - ACE-I
+  - ARB
+  - BB
+  - Statyna
+  - MIlurit/diuretyk
+  - Brilique
+  - klop
+  - Pętlowy
+  zbyt duże braki:
+  - AlbumIny [g/L]
+  - Kidnej insuficiency <60 ml/MIn/m2
+  - PCI naczynie obecne
+  - BMS/DES
+  wiedza medyczna:
+  - hsCRP max.
+  - Zapalenie MIęśnia serca
+  brak korelacji z celem (do weryfikacji):
+  - Zaburzenia homeostazy glukozy >6
+  - CCS
+  - Wrodzona wada serca
+  - Nadciśnienie tętnicze (NT)
+  podobna zmienna - cholesterole:
+  - NoN-HDL(całkowity -hdl
+  - Cholesterol całkowity (TC)
+  kolumna stała:
+  - Kidnej Failure<15 ml/MIn/m2
+  opis tekstowy:
+  - DM -leczenie
+  - Pomosty
+  - Jaka?
+  - Jaka?.1
 
 TAK_NIE:
-"yes": "Yes"
-"no""No"
-"mo": "No" # "MO" - literówka (M sąsiaduje z N na klawiaturze)
+  "yes": "Yes"
+  "no": "No"
+  "mo": "No" # "MO" - literówka (M sąsiaduje z N na klawiaturze)
