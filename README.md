@@ -21,18 +21,14 @@ Ze względu na ochronę danych wrażliwych (RODO) surowy zbiór danych nie jest 
 
 ## 3. Struktura repozytorium 
 
-foldery do dodania??: 
-- data/ - po dodaniu zmiana w config.yaml na PLIK_DANYCH: data/...
-- notebook/
-
 ```text
-├── data/                    # Katalog na dane wejściowe (plik xyz.xlsx ignorowany lokalnie)
-    └── .gitignore           # Konfiguracja blokująca wysyłanie plików z danymi na GitHub
-├── notebook/                # Katalog na notatniki z kodem
-    └── xyz.ipynb            # Główny notatnik Jupyter
-├── requirements.txt         # Zależności projektu z przypiętymi wersjami
-├── LICENSE                  # Licencja MIT dla kodu źródłowego
-└── README.md                # Dokumentacja projektu
+├── .gitignore                           # Konfiguracja blokująca wysyłanie plików z danymi na GitHub
+├── LICENSE                              # Licencja MIT dla kodu źródłowego
+├── Projekt grupowy - zawały.ipynb       # Główny notatnik Jupyter
+├── README.md                            # Dokumentacja projektu
+├── config.yaml                          # Plik konfiguracyjny (ścieżka danych, ziarno losowości)
+├── requirements.txt                     # Zależności projektu z przypiętymi wersjami
+└── wybór zmiennych.xlsx                 # Tabela z decyzjami, które cechy zostają przyjęte do projektu
 ```
 
 ## 4. Instrukcja odtworzenia wyników
@@ -53,11 +49,11 @@ W celu uruchomienia analizy i odtworzenia wyników konieczne jest spełnienie wy
    pip install -r requirements.txt
    ```
 3. Przygotowanie pliku z danymi
-   <br>Plik z danymi należy umieścić w folderze data/ pod nazwą xyz.xlsx* **NAZWA PLIKU DO ZMIANY !!!**
+   <br>Plik z danymi należy umieścić bezpośrednio w głównym katalogu projektu (obok pliku config.yaml i notatnika .ipynb) pod nazwą *Baza danych pacjentów 2025 NPI - analiza (1).xlsx*. 
 
-4. Uruchomienie analizy i modelowania
+5. Uruchomienie analizy i modelowania
    <br>Aby uruchomić plik należy uruchomić środowisko Jupyter Notebook i wykonać cały notatnik od początku do końca:
-   <br>Otworzenie pliku xyz.ipynb ** CZY ZOSTAWIAMY NAZWĘ?**, wybór z menu opcji Run -> Run All.
+   <br>Otworzenie pliku Projekt grupowy - zawały.ipynb, wybór z menu opcji Run -> Run All.
 
 ## 5. Spis głównych rezultatów
 
