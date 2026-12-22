@@ -20,10 +20,20 @@ Ze względu na ochronę danych wrażliwych (RODO) surowy zbiór danych nie jest 
 - **Licencja:** Dane zastrzeżone, udostępnione wyłącznie na potrzeby realizacji projektu grupowego. Kod źródłowy zawarty w repozytorium jest udostępniany na licencji MIT (szczegóły w pliku [LICENSE](./LICENSE)).
 
 ## 3. Struktura repozytorium 
-**STRUKTURA DO UZUPEŁNIENIA PO DODANIU FOLDERÓW!!!**
-foldery do dodania: 
-- data/
+
+foldery do dodania??: 
+- data/ - po dodaniu zmiana w config.yaml na PLIK_DANYCH: data/...
 - notebook/
+
+```text
+├── data/                    # Katalog na dane wejściowe (plik xyz.xlsx ignorowany lokalnie)
+    └── .gitignore           # Konfiguracja blokująca wysyłanie plików z danymi na GitHub
+├── notebook/                # Katalog na notatniki z kodem
+    └── xyz.ipynb            # Główny notatnik Jupyter
+├── requirements.txt         # Zależności projektu z przypiętymi wersjami
+├── LICENSE                  # Licencja MIT dla kodu źródłowego
+└── README.md                # Dokumentacja projektu
+```
 
 ## 4. Instrukcja odtworzenia wyników
 W celu uruchomienia analizy i odtworzenia wyników konieczne jest spełnienie wymagań i wykonanie poniższych kroków.
@@ -43,13 +53,33 @@ W celu uruchomienia analizy i odtworzenia wyników konieczne jest spełnienie wy
    pip install -r requirements.txt
    ```
 3. Przygotowanie pliku z danymi
-   <br>Plik z danymi należy umieścić w folderze data/ pod nazwą *Baza danych pacjentów 2025 NPI - analiza (1).xlsx* **NAZWA PLIKU DO ZMIANY !!!**
+   <br>Plik z danymi należy umieścić w folderze data/ pod nazwą xyz.xlsx* **NAZWA PLIKU DO ZMIANY !!!**
 
 4. Uruchomienie analizy i modelowania
    <br>Aby uruchomić plik należy uruchomić środowisko Jupyter Notebook i wykonać cały notatnik od początku do końca:
-   <br>Otworzenie pliku Projekt grupowy - zawały.ipynb ** CZY ZOSTAWIAMY NAZWĘ?**, wybór z menu opcji Run -> Run All.
+   <br>Otworzenie pliku xyz.ipynb ** CZY ZOSTAWIAMY NAZWĘ?**, wybór z menu opcji Run -> Run All.
 
 ## 5. Spis głównych rezultatów
 
+### Wyniki
+
+W ramach eksperymentów porównano modele **Lasu Losowego (RF)** oraz **Regresji Logistycznej (LR)** w trzech wariantach selekcji cech (bez selekcji, metoda *Filter* oraz *Embedded*). Ewaluację przeprowadzono za pomocą walidacji krzyżowej (CV) oraz na wydzielonym zbiorze testowym N = 18.
+
+| Pipeline | CV AUC | Test AUC | CV Accuracy | Test Accuracy | CV Recall | Test Recall | CV F1 | Test F1 | Śr. liczba cech |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **RF – bez selekcji** | 0.845 | **0.917** | 0.748 | 0.667 | 0.896 | **0.917** | 0.821 | 0.786 | 23.0 |
+| **RF – Embedded** | 0.829 | 0.875 | 0.740 | 0.667 | 0.876 | **0.917** | 0.811 | 0.786 | 8.0 |
+| **RF – Filter** | 0.820 | 0.799 | 0.734 | **0.722** | 0.836 | **0.917** | 0.802 | **0.815** | 5.0 |
+| **LR – Embedded L1** | 0.815 | 0.792 | 0.786 | 0.667 | 0.816 | 0.833 | 0.830 | 0.769 | 5.3 |
+| **LR – Filter** | 0.819 | 0.750 | **0.796** | 0.667 | 0.824 | 0.833 | **0.838** | 0.769 | 5.0 |
+| **LR – bez selekcji** | 0.808 | 0.736 | 0.771 | 0.667 | 0.802 | 0.750 | 0.815 | 0.750 | 23.0 |
+
+### Wnioski:
+- **Las Losowy (RF)** poradził sobie na zbiorze testowym lepiej niż w CV (AUC: 0.845  →  0.917). Drzewa decyzyjne świetnie odnalazły się w silnych, nieliniowych relacjach biomarkerów (FGF23, Klotho).
+- **Regresja Logistyczna (LR)** zanotowała spadek formy na zbiorze testowym (AUC: 0.819  →  0.750). Jest to zachowanie znacznie bardziej typowe dla małych zbiorów danych – model liniowy ma tendencję do lekkiego przeuczenia na małej próbie roboczej (69 pacjentów), a prostoliniowe założenia gorzej generalizują się na nieliniowych, silnie skośnych rozkładach nowych pacjentów.
+
+### Podsumowanie i rekomendacja:
+- Wysokie AUC na zbiorze testowym nie jest wynikiem błędu ani wycieku informacji, lecz połączeniem bardzo dobrej separowalności biologicznej głównych biomarkerów (FGF23, Klotho, IL-6) oraz efektu małej próby testowej (N = 18), która sprzyjała optymistycznemu zbiegowi okoliczności przy sortowaniu predykcji.
+- W celu wdrożenia modelu w warunkach klinicznych, bezwzględnie rekomenduje się zweryfikowanie wybranego Pipeline'u (RF - bez selekcji lub RF - Embedded) na znacznie większej, zewnętrznej kohorcie pacjentów (np. N > 100), aby potwierdzić stabilność metryki AUC bliżej realnej wartości z walidacji krzyżowej (~0.83 - 0.84).
 
 
